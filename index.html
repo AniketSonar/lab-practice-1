@@ -1,179 +1,841 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Practice-I Library</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#ffffff;--card:#fff;--text:#1b1f2a;--muted:#667085;--accent:#1d4ed8;--border:#c3cad6;--code:#0f172a;--codetext:#e2e8f0;--out:#0b1f17;--outtext:#86efac;color-scheme:light}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;margin-bottom:24px}
+h1{margin:0 0 4px;font-size:clamp(1.6rem,5vw,2.2rem)}
+.sub{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;justify-content:center;margin:20px 0 16px;flex-wrap:wrap}
+.tab{border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 18px;border-radius:99px;cursor:pointer;font-size:.95rem}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+input[type=search]{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;margin-bottom:14px}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;color:var(--text);font:inherit}
+.card:hover{border-color:var(--accent)}
+.card b{display:block}.card span{color:var(--muted);font-size:.88rem}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-bottom:4px}
+.back{background:none;border:0;color:var(--accent);cursor:pointer;font-size:1rem;padding:0;margin-bottom:12px}
+h2{margin:6px 0 8px}
+h3{margin:22px 0 8px;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+.aim{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+pre{margin:0;padding:14px;border-radius:10px;overflow-x:auto;font-size:.82rem;line-height:1.5;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre.code{background:var(--code);color:var(--codetext)}
+pre.out{background:var(--out);color:var(--outtext)}
+.copy{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:3px 10px;cursor:pointer;font-size:.8rem}
+.nav{display:flex;justify-content:space-between;margin-top:24px;gap:8px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:36px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px)}
+.topin{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.1rem;color:var(--text);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:.95rem}nav a:hover{color:var(--accent)}
+.hero{text-align:center;padding:28px 0 12px}.hero h2{font-size:clamp(1.6rem,5vw,2.2rem);margin:0 0 6px}
+.sec h2{font-size:1.3rem;margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);margin-top:24px}
 
-    <title>Java Online Compiler</title>
+body{font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif}
+.top{position:static;background:transparent;border:0}
+.topin{max-width:1200px}
+.wrap{max-width:1200px;padding:8px 16px 32px}
+.hero{text-align:left;padding:8px 0 4px}
+.hero h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.srch{width:min(100%,520px);padding:14px 16px;border:1px solid #c3cad6;border-radius:8px;background:#fff;color:var(--text);font-size:1rem;margin:12px 0 8px}
+.sec h2{font-size:clamp(1.5rem,3vw,2rem);border:0;margin:36px 0 20px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pc{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 18px rgba(30,41,90,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.pc h3{display:block;margin:0 0 14px;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.3;font-weight:700}
+.pc p{margin:0;color:#475569;font-size:1.05rem;line-height:1.7}
+.pc a{color:#1d4ed8;font-weight:700;font-size:1.15rem;text-decoration:none}
+.pc a:hover{text-decoration:underline}
+.card{border-radius:14px;border-color:#fff;box-shadow:0 4px 14px rgba(30,41,90,.06)}
+.foot{border-color:#c3cad6}
 
-    <link rel="stylesheet" href="style.css">
+body{background:#fff}
+.pc{box-shadow:none;border:1px solid #c3cad6}
+.card{box-shadow:none;border:1px solid #c3cad6}
+.card:hover{border-color:#1d4ed8}
+.srch{border-color:#c3cad6}
+.foot,.top{border-color:#c3cad6}
+.badge{background:none;color:#667085;padding:0;border-radius:0;font-size:.85rem}
+pre.code,pre.out{background:#fff;color:#1b1f2a;border:1px solid #c3cad6}
+.aim{border-color:#c3cad6}
+.copy{color:#1d4ed8;border-color:#1d4ed8;background:#fff}
+.copy:hover{background:#1d4ed8;color:#fff}
+nav a:hover{color:#1d4ed8}
+
+.copy{padding:10px 22px;font-size:1rem;font-weight:600;border-width:2px;border-radius:10px}
+.run{margin:0;padding:14px 18px 14px 38px;border:1px solid #c3cad6;border-radius:10px;background:#fff;line-height:1.8}
+</style>
+<script>window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.si.q=window.si.q||[]).push(arguments)};</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
-
 <body>
+<header class="top"><div class="topin"><a class="brand" href="#">Lab Practice-I Library</a><nav><a href="#data-science">Data Science</a><a href="#stqa">STQA</a></nav></div></header>
+<div class="wrap" id="app"></div>
+<footer class="foot">Lab Practice-I Library</footer>
+<script>
+const R=String.raw;
+const SUBJECTS={
+ds:{name:"Data Science",incharge:"Prof. Shabeena Sheikh"},
+stqa:{name:"STQA",incharge:"Prof. Dipali Bhusari"}
+};
+const P=[
+/* ---------------- DATA SCIENCE ---------------- */
+{id:"ds-1",s:"ds",n:1,title:"Reading Data & Preprocessing",
+aim:"Read a dataset from CSV and JSON files, display record counts and data types, handle missing values and encode categorical data.",
+code:R`# data.csv
+Name,City,Marks
+Amit,Pune,80
+Sneha,Mumbai,
+Rahul,Pune,90
 
-    <div class="container">
+# data.json
+[
+ {"Name": "Amit",  "Gender": "Male",   "Marks": 80},
+ {"Name": "Riya",  "Gender": "Female", "Marks": null},
+ {"Name": "Rahul", "Gender": "Male",   "Marks": 90}
+]
 
-        <div class="home-list">
+# Python code
+import pandas as pd
 
-            <!-- Practical 1 -->
-            <div class="home-card">
+# Read datasets
+csv_data = pd.read_csv("data.csv")
+json_data = pd.read_json("data.json")
 
-                <h3>Practical 1</h3>
+# Display basic information
+print("CSV Dataset:")
+print(csv_data)
+print("Number of records:", len(csv_data))
+print("Data types:\n", csv_data.dtypes)
 
-                <p>
-                    Create a hierarchy of Employee,
-                    Manager, Sales Manager and
-                    display employee details,
-                    salary and commission.
-                </p>
+print("\nJSON Dataset:")
+print(json_data)
+print("Number of records:", len(json_data))
+print("Data types:\n", json_data.dtypes)
 
-                <a href="practicals/practical1.html">
-                    Open Practical
-                </a>
+# Handle missing values
+for df in [csv_data, json_data]:
+    for col in df.columns:
+        if df[col].isnull().any():
+            if pd.api.types.is_numeric_dtype(df[col]):
+                df[col] = df[col].fillna(df[col].mean())
+            else:
+                df[col] = df[col].fillna(df[col].mode()[0])
 
-            </div>
+# Encode categorical data
+csv_data = pd.get_dummies(csv_data, columns=["Name", "City"], dtype=int)
+json_data = pd.get_dummies(json_data, columns=["Name", "Gender"], dtype=int)
 
-            <!-- Practical 2 -->
-            <div class="home-card">
+# Display preprocessed datasets
+print("\nPreprocessed CSV Dataset:")
+print(csv_data)
+print("\nPreprocessed JSON Dataset:")
+print(json_data)`,
+out:R`CSV Dataset:
+    Name    City  Marks
+0   Amit    Pune   80.0
+1  Sneha  Mumbai    NaN
+2  Rahul    Pune   90.0
+Number of records: 3
+Data types:
+ Name      object
+City      object
+Marks    float64
 
-                <h3>Practical 2</h3>
+JSON Dataset:
+    Name  Gender  Marks
+0   Amit    Male   80.0
+1   Riya  Female    NaN
+2  Rahul    Male   90.0
+Number of records: 3
+Data types:
+ Name       object
+Gender     object
+Marks     float64
 
-                <p>
-                    Write a Java program to
-                    calculate salary using
-                    packages and employee class.
-                </p>
+Preprocessed CSV Dataset:
+   Marks  Name_Amit  Name_Rahul  Name_Sneha  City_Mumbai  City_Pune
+0   80.0          1           0           0            0          1
+1   85.0          0           0           1            1          0
+2   90.0          0           1           0            0          1
 
-                <a href="practicals/practical2.html">
-                    Open Practical
-                </a>
+Preprocessed JSON Dataset:
+   Marks  Name_Amit  Name_Rahul  Name_Riya  Gender_Female  Gender_Male
+0   80.0          1           0          0              0            1
+1   85.0          0           0          1              1            0
+2   90.0          0           1          0              0            1`},
 
-            </div>
+{id:"ds-2",s:"ds",n:2,title:"Classification Techniques",
+aim:"Implement any 2 classification techniques using a data analytics tool.",
+code:R`from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
 
-            <!-- Practical 3 -->
-            <div class="home-card">
+# Load dataset
+data = load_iris()
+X = data.data
+y = data.target
 
-                <h3>Practical 3</h3>
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
 
-                <p>
-                    Accept roll number and marks
-                    from user and throw user
-                    defined exception if marks
-                    are greater than 100.
-                </p>
+# Technique 1: Decision Tree
+dt = DecisionTreeClassifier(random_state=42)
+dt.fit(X_train, y_train)
+dt_pred = dt.predict(X_test)
+print("Decision Tree Accuracy:", accuracy_score(y_test, dt_pred) * 100, "%")
 
-                <a href="practicals/practical3.html">
-                    Open Practical
-                </a>
+# Technique 2: KNN
+knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X_train, y_train)
+knn_pred = knn.predict(X_test)
+print("KNN Accuracy:", accuracy_score(y_test, knn_pred) * 100, "%")`,
+out:R`Decision Tree Accuracy: 100.0 %
+KNN Accuracy: 100.0 %`},
 
-            </div>
+{id:"ds-3",s:"ds",n:3,title:"Clustering Techniques",
+aim:"Implement any 2 clustering techniques using a data analytics tool.",
+code:R`import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans, AgglomerativeClustering
 
-            <!-- Practical 4 -->
-            <div class="home-card">
+# Create dataset
+X, y = make_blobs(n_samples=100, centers=3, random_state=42)
 
-                <h3>Practical 4</h3>
+# K-Means Clustering
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+kmeans_labels = kmeans.fit_predict(X)
+plt.scatter(X[:, 0], X[:, 1], c=kmeans_labels)
+plt.title("K-Means Clustering")
+plt.show()
 
-                <p>
-                    Implement student information
-                    in a file and perform file
-                    handling operations on it.
-                </p>
+# Hierarchical Clustering
+hc = AgglomerativeClustering(n_clusters=3)
+hc_labels = hc.fit_predict(X)
+plt.scatter(X[:, 0], X[:, 1], c=hc_labels)
+plt.title("Hierarchical Clustering")
+plt.show()
 
-                <a href="practicals/practical4.html">
-                    Open Practical
-                </a>
+print("K-Means Clustering completed.")
+print("Hierarchical Clustering completed.")`,
+out:R`[Plot window 1: "K-Means Clustering" - 3 coloured clusters]
+[Plot window 2: "Hierarchical Clustering" - 3 coloured clusters]
 
-            </div>
+K-Means Clustering completed.
+Hierarchical Clustering completed.`},
 
-            <!-- Practical 5 -->
-            <div class="home-card">
+{id:"ds-4",s:"ds",n:4,title:"Association Rule Mining",
+aim:"Implement any 2 association rule mining techniques (Apriori and FP-Growth) using a data analytics tool.",
+code:R`import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, fpgrowth, association_rules
 
-                <h3>Practical 5</h3>
+# Sample transaction dataset
+transactions = [
+    ['Milk', 'Bread', 'Butter'],
+    ['Bread', 'Butter'],
+    ['Milk', 'Bread'],
+    ['Milk', 'Butter'],
+    ['Milk', 'Bread', 'Butter']
+]
 
-                <p>
-                    Design an admission enquiry
-                    form using Java Swing.
-                </p>
+# Convert transactions into a one-hot encoded DataFrame
+te = TransactionEncoder()
+encoded = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(encoded, columns=te.columns_)
 
-                <a href="practicals/practical5.html">
-                    Open Practical
-                </a>
+# Technique 1: Apriori Algorithm
+frequent_apriori = apriori(df, min_support=0.4, use_colnames=True)
+rules_apriori = association_rules(
+    frequent_apriori, metric="confidence", min_threshold=0.6
+)
+print("Apriori Frequent Itemsets:")
+print(frequent_apriori)
+print("\nApriori Association Rules:")
+print(rules_apriori[['antecedents', 'consequents', 'support', 'confidence', 'lift']])
 
-            </div>
+# Technique 2: FP-Growth Algorithm
+frequent_fp = fpgrowth(df, min_support=0.4, use_colnames=True)
+rules_fp = association_rules(
+    frequent_fp, metric="confidence", min_threshold=0.6
+)
+print("\nFP-Growth Frequent Itemsets:")
+print(frequent_fp)
+print("\nFP-Growth Association Rules:")
+print(rules_fp[['antecedents', 'consequents', 'support', 'confidence', 'lift']])`,
+out:R`Apriori Frequent Itemsets:
+   support                          itemsets
+0      0.8                frozenset({Bread})
+1      0.8               frozenset({Butter})
+2      0.8                 frozenset({Milk})
+3      0.6        frozenset({Butter, Bread})
+4      0.6          frozenset({Bread, Milk})
+5      0.6         frozenset({Butter, Milk})
+6      0.4  frozenset({Butter, Bread, Milk})
 
-            <!-- Practical 6 -->
-            <div class="home-card">
+Apriori Association Rules:
+                  antecedents          consequents  support  confidence      lift
+0         frozenset({Butter})   frozenset({Bread})      0.6    0.750000  0.937500
+1          frozenset({Bread})  frozenset({Butter})      0.6    0.750000  0.937500
+2          frozenset({Bread})    frozenset({Milk})      0.6    0.750000  0.937500
+3           frozenset({Milk})   frozenset({Bread})      0.6    0.750000  0.937500
+4         frozenset({Butter})    frozenset({Milk})      0.6    0.750000  0.937500
+5           frozenset({Milk})  frozenset({Butter})      0.6    0.750000  0.937500
+6  frozenset({Butter, Bread})    frozenset({Milk})      0.4    0.666667  0.833333
+7   frozenset({Butter, Milk})   frozenset({Bread})      0.4    0.666667  0.833333
+8    frozenset({Bread, Milk})  frozenset({Butter})      0.4    0.666667  0.833333
 
-                <h3>Practical 6</h3>
+FP-Growth Frequent Itemsets:
+   support                          itemsets
+0      0.8                 frozenset({Milk})
+1      0.8               frozenset({Butter})
+2      0.8                frozenset({Bread})
+3      0.6         frozenset({Butter, Milk})
+4      0.6        frozenset({Butter, Bread})
+5      0.6          frozenset({Bread, Milk})
+6      0.4  frozenset({Butter, Bread, Milk})
 
-                <p>
-                    Create a client-server
-                    application using TCP sockets
-                    to echo client messages.
-                </p>
+FP-Growth Association Rules:
+                  antecedents          consequents  support  confidence      lift
+0         frozenset({Butter})    frozenset({Milk})      0.6    0.750000  0.937500
+1           frozenset({Milk})  frozenset({Butter})      0.6    0.750000  0.937500
+2         frozenset({Butter})   frozenset({Bread})      0.6    0.750000  0.937500
+3          frozenset({Bread})  frozenset({Butter})      0.6    0.750000  0.937500
+4          frozenset({Bread})    frozenset({Milk})      0.6    0.750000  0.937500
+5           frozenset({Milk})   frozenset({Bread})      0.6    0.750000  0.937500
+6  frozenset({Butter, Bread})    frozenset({Milk})      0.4    0.666667  0.833333
+7   frozenset({Butter, Milk})   frozenset({Bread})      0.4    0.666667  0.833333
+8    frozenset({Bread, Milk})  frozenset({Butter})      0.4    0.666667  0.833333`},
 
-                <a href="practicals/practical6.html">
-                    Open Practical
-                </a>
+{id:"ds-5",s:"ds",n:5,title:"Statistical Measures & Visualization",
+aim:"Visualize statistical measures (mean, mode, median, range, IQR, etc.) using histograms, boxplots and scatter plots.",
+code:R`import numpy as np
+import statistics as stats
+import matplotlib.pyplot as plt
 
-            </div>
+# Sample dataset
+data = [10, 20, 20, 30, 30, 30, 40, 50, 60]
 
-            <!-- Practical 7 -->
-            <div class="home-card">
+# Statistical calculations
+mean = np.mean(data)
+median = np.median(data)
+mode = stats.mode(data)
+data_range = np.max(data) - np.min(data)
+q1 = np.percentile(data, 25)
+q3 = np.percentile(data, 75)
+iqr = q3 - q1
+variance = np.var(data)
+std_dev = np.std(data)
 
-                <h3>Practical 7</h3>
+# Display statistical measures
+print("Mean:", mean)
+print("Median:", median)
+print("Mode:", mode)
+print("Range:", data_range)
+print("Q1:", q1)
+print("Q3:", q3)
+print("Interquartile Range:", iqr)
+print("Variance:", variance)
+print("Standard Deviation:", std_dev)
 
-                <p>
-                    Connect Java application to
-                    database and execute SQL
-                    queries using GUI interface.
-                </p>
+# 1. Histogram
+plt.hist(data, bins=5, edgecolor='black')
+plt.title("Histogram of Data")
+plt.xlabel("Values")
+plt.ylabel("Frequency")
+plt.show()
 
-                <a href="practicals/practical7.html">
-                    Open Practical
-                </a>
+# 2. Boxplot
+plt.boxplot(data)
+plt.title("Boxplot of Data")
+plt.ylabel("Values")
+plt.show()
 
-            </div>
+# 3. Scatter Plot
+x = range(1, len(data) + 1)
+plt.scatter(x, data)
+plt.title("Scatter Plot of Data")
+plt.xlabel("Observation Number")
+plt.ylabel("Values")
+plt.show()`,
+out:R`Mean: 32.22222222222222
+Median: 30.0
+Mode: 30
+Range: 50
+Q1: 20.0
+Q3: 40.0
+Interquartile Range: 20.0
+Variance: 217.28395061728395
+Standard Deviation: 14.740554623801778
 
-            <!-- Practical 8 -->
-            <div class="home-card">
+[Plots: Histogram, Boxplot, Scatter Plot]`},
 
-                <h3>Practical 8</h3>
+/* ---------------- STQA ---------------- */
+{id:"stqa-1",s:"stqa",n:1,title:"Test Plan for a Mobile Application",
+aim:"Prepare a Test Plan for an identified Mobile Application, including scope, objectives, testing strategy, resources, and schedule.",
+code:R`test_plan = {
+    "Application": "Mobile Banking Application",
+    "Scope": [
+        "Login and Logout",
+        "Balance Enquiry",
+        "Fund Transfer",
+        "Transaction History"
+    ],
+    "Objectives": [
+        "Verify application functionality",
+        "Check security and reliability",
+        "Identify software defects"
+    ],
+    "Testing Strategy": [
+        "Functional Testing",
+        "Security Testing",
+        "Performance Testing",
+        "Usability Testing"
+    ],
+    "Resources": [
+        "Smartphone",
+        "Computer",
+        "Internet Connection",
+        "Software Tester"
+    ],
+    "Schedule": {
+        "Test Planning": "1 day",
+        "Test Case Preparation": "2 days",
+        "Test Execution": "3 days",
+        "Defect Retesting": "2 days",
+        "Final Report": "1 day"
+    }
+}
 
-                <p>
-                    Demonstrate GET and POST
-                    methods using Servlet
-                    programming.
-                </p>
+print("MOBILE BANKING APPLICATION TEST PLAN")
+print("-" * 40)
 
-                <a href="practicals/practical8.html">
-                    Open Practical
-                </a>
+for section, details in test_plan.items():
+    print("\n" + section + ":")
+    if isinstance(details, list):
+        for item in details:
+            print("-", item)
+    elif isinstance(details, dict):
+        for task, duration in details.items():
+            print(task, ":", duration)
+    else:
+        print(details)
 
-            </div>
+print("\nTest Plan Prepared Successfully!")`,
+out:R`MOBILE BANKING APPLICATION TEST PLAN
+----------------------------------------
 
-            <!-- Practical 9 -->
-            <div class="home-card">
+Application:
+Mobile Banking Application
 
-                <h3>Practical 9</h3>
+Scope:
+- Login and Logout
+- Balance Enquiry
+- Fund Transfer
+- Transaction History
 
-                <p>
-                    Create a JSP page to display
-                    current date and time using
-                    JSP scripting elements.
-                </p>
+Objectives:
+- Verify application functionality
+- Check security and reliability
+- Identify software defects
 
-                <a href="practicals/practical9.html">
-                    Open Practical
-                </a>
+Testing Strategy:
+- Functional Testing
+- Security Testing
+- Performance Testing
+- Usability Testing
 
-            </div>
+Resources:
+- Smartphone
+- Computer
+- Internet Connection
+- Software Tester
 
-        </div>
+Schedule:
+Test Planning : 1 day
+Test Case Preparation : 2 days
+Test Execution : 3 days
+Defect Retesting : 2 days
+Final Report : 1 day
 
-    </div>
+Test Plan Prepared Successfully!`},
 
+{id:"stqa-2",s:"stqa",n:2,title:"E-Commerce Test Cases",
+aim:"Design Test Cases for an E-Commerce website covering user registration, login, product search, add to cart, and checkout process.",
+code:R`def register(username, email, password):
+    if username and "@" in email and len(password) >= 6:
+        return "Registration Successful"
+    return "Registration Failed"
+
+def login(username, password):
+    if username == "student" and password == "pass123":
+        return "Login Successful"
+    return "Login Failed"
+
+def search_product(product):
+    products = ["Laptop", "Mobile", "Headphones"]
+    if product in products:
+        return "Product Found"
+    return "Product Not Found"
+
+def add_to_cart(product):
+    if product:
+        return "Product Added to Cart"
+    return "Cart Error"
+
+def checkout(address):
+    if address:
+        return "Order Placed Successfully"
+    return "Address Required"
+
+test_cases = [
+    ("Registration", register("Ram", "ram@gmail.com", "abc123"), "Registration Successful"),
+    ("Valid Login", login("student", "pass123"), "Login Successful"),
+    ("Invalid Login", login("student", "wrong"), "Login Failed"),
+    ("Product Search", search_product("Laptop"), "Product Found"),
+    ("Invalid Search", search_product("Camera"), "Product Not Found"),
+    ("Add to Cart", add_to_cart("Laptop"), "Product Added to Cart"),
+    ("Checkout", checkout("Pune"), "Order Placed Successfully"),
+    ("Empty Address", checkout(""), "Address Required")
+]
+
+print("E-COMMERCE BLACK BOX TESTING")
+print("-" * 55)
+for name, actual, expected in test_cases:
+    status = "PASS" if actual == expected else "FAIL"
+    print(name, ":", status)
+    print("Expected:", expected)
+    print("Actual  :", actual)
+    print()`,
+out:R`E-COMMERCE BLACK BOX TESTING
+-------------------------------------------------------
+Registration : PASS
+Expected: Registration Successful
+Actual  : Registration Successful
+
+Valid Login : PASS
+Expected: Login Successful
+Actual  : Login Successful
+
+Invalid Login : PASS
+Expected: Login Failed
+Actual  : Login Failed
+
+Product Search : PASS
+Expected: Product Found
+Actual  : Product Found
+
+Invalid Search : PASS
+Expected: Product Not Found
+Actual  : Product Not Found
+
+Add to Cart : PASS
+Expected: Product Added to Cart
+Actual  : Product Added to Cart
+
+Checkout : PASS
+Expected: Order Placed Successfully
+Actual  : Order Placed Successfully
+
+Empty Address : PASS
+Expected: Address Required
+Actual  : Address Required`},
+
+{id:"stqa-3",s:"stqa",n:3,title:"Manual Testing: Black Box & White Box",
+aim:"1. Write Black Box Test Cases for an application using the Test Director tool. 2. Perform White Box Testing by calculating Cyclomatic Complexity and applying Data Flow Testing and Control Flow Testing techniques.",
+code:R`# ---------- Black Box Testing of Login ----------
+def login(username, password):
+    if username == "admin" and password == "1234":
+        return "Login Successful"
+    return "Invalid Credentials"
+
+test_cases = [
+    ("admin", "1234", "Login Successful"),
+    ("admin", "wrong", "Invalid Credentials"),
+    ("user", "1234", "Invalid Credentials"),
+    ("", "", "Invalid Credentials")
+]
+
+print("BLACK BOX TESTING")
+print("-" * 40)
+for username, password, expected in test_cases:
+    actual = login(username, password)
+    if actual == expected:
+        print("PASS:", username, actual)
+    else:
+        print("FAIL:", username, actual)
+
+# ---------- White Box Testing ----------
+def calculate(a, b):
+    if a > b:
+        c = a + b
+    else:
+        c = a - b
+    if c > 10:
+        return "Greater"
+    else:
+        return "Smaller"
+
+test_data = [(10, 5), (5, 10), (10, 0)]
+
+print("\nWHITE BOX TESTING")
+print("-" * 40)
+for a, b in test_data:
+    result = calculate(a, b)
+    print("a =", a, "b =", b, "Output =", result)
+
+# Cyclomatic Complexity = decision points + 1
+decision_points = 2
+complexity = decision_points + 1
+print("\nCyclomatic Complexity =", complexity)`,
+out:R`BLACK BOX TESTING
+----------------------------------------
+PASS: admin Login Successful
+PASS: admin Invalid Credentials
+PASS: user Invalid Credentials
+PASS:  Invalid Credentials
+
+WHITE BOX TESTING
+----------------------------------------
+a = 10 b = 5 Output = Greater
+a = 5 b = 10 Output = Smaller
+a = 10 b = 0 Output = Smaller
+
+Cyclomatic Complexity = 3`},
+
+{id:"stqa-4",s:"stqa",n:4,title:"Automated Testing with Selenium",
+aim:"Perform Black Box Testing using an automated testing tool. Testing points: Data-Driven Testing, Parameterization, Exception Handling.",
+code:R`# Selenium + Python
+import unittest
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.common.exceptions import NoSuchElementException, WebDriverException
+
+class LoginTest(unittest.TestCase):
+    def setUp(self):
+        self.driver = webdriver.Chrome()
+        self.driver.get("http://localhost:5000/login")
+
+    def test_login(self):
+        # Data-driven test cases
+        test_data = [
+            ("student", "pass123", "Welcome"),
+            ("student", "wrong123", "Invalid"),
+            ("unknown", "pass123", "Invalid"),
+            ("", "", "Invalid")
+        ]
+        for username, password, expected in test_data:
+            with self.subTest(username=username):
+                try:
+                    user = self.driver.find_element(By.ID, "username")
+                    pwd = self.driver.find_element(By.ID, "password")
+                    button = self.driver.find_element(By.ID, "login")
+
+                    user.clear()
+                    pwd.clear()
+                    user.send_keys(username)
+                    pwd.send_keys(password)
+                    button.click()
+
+                    message = self.driver.find_element(By.ID, "message").text
+                    self.assertIn(expected, message)
+                    print("PASS:", username)
+                except NoSuchElementException:
+                    print("FAIL: Required element not found")
+                    raise
+                except WebDriverException as error:
+                    print("Browser error:", error)
+                    raise
+
+    def tearDown(self):
+        if hasattr(self, "driver"):
+            self.driver.quit()
+
+if __name__ == "__main__":
+    unittest.main()`,
+out:R`test_login (__main__.LoginTest) ... PASS: student
+PASS: student
+PASS: unknown
+PASS:
+ok
+
+Ran 1 test in 5.234s
+
+OK`},
+
+{id:"stqa-5",s:"stqa",n:5,title:"Defect Tracking / Bug Report",
+aim:"1. Log the test results using Test Director. 2. Prepare a Defect Tracking / Bug Report using MS-Excel or a defect tracking tool such as Bugzilla and Selenium.",
+code:R`import csv
+
+defects = [
+    ["BUG001", "Product not added to cart", "Add to Cart functionality",
+     "Product does not appear in cart", "Major", "High", "New"],
+    ["BUG002", "Checkout error", "Checkout functionality",
+     "Error appears during checkout", "Critical", "High", "Open"],
+    ["BUG003", "Invalid login accepted", "Login functionality",
+     "Invalid credentials accepted", "Critical", "High", "Assigned"]
+]
+
+filename = "defect_report.csv"
+with open(filename, "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Defect ID", "Defect Title", "Module",
+                     "Description", "Severity", "Priority", "Status"])
+    writer.writerows(defects)
+
+print("DEFECT TRACKING REPORT")
+print("-" * 40)
+for defect in defects:
+    print("Defect ID:", defect[0])
+    print("Title:", defect[1])
+    print("Severity:", defect[4])
+    print("Priority:", defect[5])
+    print("Status:", defect[6])
+    print()
+
+print("Report saved as", filename)`,
+out:R`DEFECT TRACKING REPORT
+----------------------------------------
+Defect ID: BUG001
+Title: Product not added to cart
+Severity: Major
+Priority: High
+Status: New
+
+Defect ID: BUG002
+Title: Checkout error
+Severity: Critical
+Priority: High
+Status: Open
+
+Defect ID: BUG003
+Title: Invalid login accepted
+Severity: Critical
+Priority: High
+Status: Assigned
+
+Report saved as defect_report.csv`}
+];
+
+
+const META={
+"ds-1":["CSV and JSON Data Preprocessing","Clean missing values and encode categories from CSV and JSON records."],
+"ds-2":["Two Classification Techniques","Train and compare Decision Tree and K-Nearest Neighbors classifiers."],
+"ds-3":["Two Clustering Techniques","Group Iris samples using K-Means and Agglomerative clustering."],
+"ds-4":["Apriori and FP-Growth Association Rules","Discover frequent itemsets and association rules with Apriori and FP-Growth."],
+"ds-5":["Statistical Measures and Data Visualization","Calculate summary statistics and save three data visualizations."],
+"stqa-1":["Mobile Application Test Plan","Prepare a test plan covering scope, objectives, strategy, resources and schedule."],
+"stqa-2":["E-Commerce Test Cases","Design and run black box test cases for registration, login, search, cart and checkout."],
+"stqa-3":["Black Box and White Box Testing","Test a login function and compute cyclomatic complexity for a branching function."],
+"stqa-4":["Automated Selenium Testing","Run data-driven login tests with parameterization and exception handling."],
+"stqa-5":["Defect Tracking Report","Log defects with severity, priority and status, and export a CSV report."]};
+P.forEach(p=>{p.title=META[p.id][0];p.desc=META[p.id][1]});
+let q='';
+
+const RUN={
+"ds-1":["Install the library: pip install pandas","Save the CSV text as data.csv and the JSON text as data.json in one folder.","Save the Python code as practical1.py in the same folder.","Open a terminal in that folder and run: python practical1.py"],
+"ds-2":["Install the library: pip install scikit-learn","Save the code as practical2.py.","Run: python practical2.py (the Iris dataset is built in, no files needed)."],
+"ds-3":["Install the libraries: pip install scikit-learn matplotlib","Save the code as practical3.py.","Run: python practical3.py","Two plot windows open one after the other. Close the first to see the second."],
+"ds-4":["Install the libraries: pip install pandas mlxtend","Save the code as practical4.py.","Run: python practical4.py"],
+"ds-5":["Install the libraries: pip install numpy matplotlib","Save the code as practical5.py.","Run: python practical5.py","Three plots open one after the other. Close each window to see the next."],
+"stqa-1":["Make sure Python 3 is installed (no extra libraries needed).","Save the code as practical1.py.","Run: python practical1.py"],
+"stqa-2":["Make sure Python 3 is installed (no extra libraries needed).","Save the code as practical2.py.","Run: python practical2.py"],
+"stqa-3":["Make sure Python 3 is installed (no extra libraries needed).","Save the code as practical3.py.","Run: python practical3.py"],
+"stqa-4":["Install Selenium: pip install selenium, and make sure Google Chrome is installed.","Start your web app so the login page opens at http://localhost:5000/login with element IDs username, password, login and message.","Save the code as practical4.py.","Run: python practical4.py"],
+"stqa-5":["Make sure Python 3 is installed (no extra libraries needed).","Save the code as practical5.py.","Run: python practical5.py","The file defect_report.csv is created in the same folder. Open it in MS Excel."]};
+const track=(name,data)=>{try{window.va&&window.va('event',Object.assign({name:name},data?{data:data}:{}))}catch(e){}};
+const app=document.getElementById('app');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+
+function home(){
+  app.replaceChildren();
+  const hero=el('div','hero');
+  hero.append(el('h2','','Lab Practice-I'),el('p','sub','Data Science and Software Testing & Quality Assurance'));
+  const s=el('input','srch');s.type='search';s.placeholder='Search practicals...';s.value=q;
+  app.append(hero,s);
+  const box=el('div');app.append(box);
+  const draw=()=>{
+    box.replaceChildren();
+    [['data-science','ds','Data Science Practicals'],['stqa','stqa','STQA Practicals']].forEach(([id,k,t])=>{
+      const items=P.filter(p=>p.s===k&&('practical '+p.n+' '+p.title+' '+p.desc).toLowerCase().includes(q.toLowerCase()));
+      if(!items.length)return;
+      const sec=el('section','sec');sec.id=id;
+      sec.append(el('h2','',t));
+      const g=el('div','grid');
+      items.forEach(p=>{
+        const c=el('div','pc'),top=el('div');
+        top.append(el('h3','','Practical '+p.n+': '+p.title),el('p','',p.desc));
+        const a=el('a','','Open Practical');a.href='#'+p.id;
+        c.append(top,a);g.append(c);
+      });
+      sec.append(g);box.append(sec);
+    });
+    if(!box.children.length)box.append(el('p','sub','No practicals found.'));
+  };
+  s.oninput=e=>{q=e.target.value;draw()};s.onchange=()=>{if(q)track('search',{query:q.slice(0,50)})};
+  draw();
+}
+
+function detail(p){
+  app.replaceChildren();
+  track('open_practical',{practical:p.id});
+  const b=el('button','back','← Back to library');
+  b.onclick=()=>{location.hash=''};
+  const sub=SUBJECTS[p.s];
+  app.append(b,el('span','badge',sub.name+' · Practical '+p.n),el('h2','',p.title));
+  app.append(el('p','sub',sub.incharge));
+  app.append(el('h3','','Aim'));
+  app.append(el('div','aim',p.aim));
+  const sec=(label,text,cls)=>{
+    const h=el('h3','',label);
+    const cb=el('button','copy','Copy');
+    cb.onclick=()=>{
+      track('copy_'+label.toLowerCase().replace(' ','_'),{practical:p.id});
+      const done=()=>{cb.textContent='Copied!';setTimeout(()=>cb.textContent='Copy',1500)};
+      try{navigator.clipboard.writeText(text).then(done,()=>{})}catch(e){}
+    };
+    h.append(cb);
+    const pre=el('pre',cls,text);
+    app.append(h,pre);
+  };
+  sec('Source Code',p.code,'code');
+  app.append(el('h3','','How to Run'));
+  const ol=el('ol','run');RUN[p.id].forEach(t=>ol.append(el('li','',t)));app.append(ol);
+  sec('Output',p.out,'out');
+  const same=P.filter(x=>x.s===p.s),i=same.indexOf(p);
+  const nav=el('div','nav');
+  const prev=el('button','card',i>0?'← '+same[i-1].title:'');
+  const next=el('button','card',i<same.length-1?same[i+1].title+' →':'');
+  prev.style.visibility=i>0?'visible':'hidden';next.style.visibility=i<same.length-1?'visible':'hidden';
+  prev.style.width=next.style.width='48%';next.style.textAlign='right';
+  if(i>0)prev.onclick=()=>{location.hash=same[i-1].id};
+  if(i<same.length-1)next.onclick=()=>{location.hash=same[i+1].id};
+  nav.append(prev,next);app.append(nav);
+  window.scrollTo(0,0);
+}
+
+function route(){
+  const id=location.hash.slice(1);
+  const p=P.find(x=>x.id===id);
+  if(p){detail(p)}else{home();const t=document.getElementById(id);if(t)t.scrollIntoView()}
+}
+addEventListener('hashchange',route);route();
+
+</script>
 </body>
-
 </html>
