@@ -73,11 +73,18 @@ nav a:hover{color:#1d4ed8}
 
 .copy{padding:10px 22px;font-size:1rem;font-weight:600;border-width:2px;border-radius:10px}
 .run{margin:0;padding:14px 18px 14px 38px;border:1px solid #c3cad6;border-radius:10px;background:#fff;line-height:1.8}
+
+.dlrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.dl{background:#1d4ed8;color:#fff;border:2px solid #1d4ed8;border-radius:10px;padding:10px 20px;font-size:1rem;font-weight:600;cursor:pointer}
+.dl:hover{background:#1e40af;border-color:#1e40af}
+.dl.o{background:#fff;color:#1d4ed8}
+.dl.o:hover{background:#eff4ff}
 </style>
 <script>window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.si.q=window.si.q||[]).push(arguments)};</script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="#">Lab Practice-I Library</a><nav><a href="#data-science">Data Science</a><a href="#stqa">STQA</a></nav></div></header>
@@ -762,12 +769,46 @@ const track=(name,data)=>{try{window.va&&window.va('event',Object.assign({name:n
 const app=document.getElementById('app');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
+
+function filesOf(p){
+  const py='practical'+p.n+'.py';
+  if(p.id==='ds-1'){
+    const [data,code]=p.code.split('# Python code');
+    const csv=data.split('# data.csv\n')[1].split('# data.json')[0].trim()+'\n';
+    const json=data.split('# data.json\n')[1].trim()+'\n';
+    return [{name:'data.csv',text:csv},{name:'data.json',text:json},{name:py,text:code.trim()+'\n'}];
+  }
+  return [{name:py,text:p.code.trim()+'\n'}];
+}
+function saveBlob(blob,name){
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+function dlFile(f,p){saveBlob(new Blob([f.text],{type:'text/plain'}),f.name);track('download_file',{practical:p.id,file:f.name})}
+async function dlAll(){
+  track('download_all');
+  const folder=p=>p.s==='ds'?'Data_Science/':'STQA/';
+  if(window.JSZip){
+    const z=new JSZip();
+    P.forEach(p=>filesOf(p).forEach(f=>z.file(folder(p)+f.name,f.text)));
+    saveBlob(await z.generateAsync({type:'blob'}),'Lab-Practice-I-All-Files.zip');
+  }else{
+    P.forEach((p,i)=>filesOf(p).forEach(f=>setTimeout(()=>saveBlob(new Blob([f.text],{type:'text/plain'}),(p.s==='ds'?'ds_':'stqa_')+f.name),i*300)));
+  }
+}
+function dlRow(){
+  const r=el('div','dlrow');return r;
+}
+
 function home(){
   app.replaceChildren();
   const hero=el('div','hero');
   hero.append(el('h2','','Lab Practice-I'),el('p','sub','Data Science and Software Testing & Quality Assurance'));
   const s=el('input','srch');s.type='search';s.placeholder='Search practicals...';s.value=q;
-  app.append(hero,s);
+  const all=el('button','dl','Download All Files (.zip)');all.onclick=dlAll;
+  const row=el('div','dlrow');row.append(all);
+  app.append(hero,row,s);
   const box=el('div');app.append(box);
   const draw=()=>{
     box.replaceChildren();
@@ -814,6 +855,9 @@ function detail(p){
     app.append(h,pre);
   };
   sec('Source Code',p.code,'code');
+  const drow=el('div','dlrow');
+  filesOf(p).forEach(f=>{const b=el('button','dl o','Download '+f.name);b.onclick=()=>dlFile(f,p);drow.append(b)});
+  app.append(drow);
   app.append(el('h3','','How to Run'));
   const ol=el('ol','run');RUN[p.id].forEach(t=>ol.append(el('li','',t)));app.append(ol);
   sec('Output',p.out,'out');
